@@ -17,7 +17,6 @@ exclude_paths:
   - ".idea/**"
   - ".vscode/**"
   - ".ideas/**"
-  - ".development/**"
   - ".logs/**"
   - ".cache/**"
   - ".codacy/**"

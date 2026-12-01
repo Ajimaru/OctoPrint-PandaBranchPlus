@@ -37,9 +37,7 @@ pandabranchplus = "octoprint_pandabranchplus"
 Homepage = "https://github.com/Ajimaru/OctoPrint-PandaBranchPlus"
 
 [project.optional-dependencies]
-develop = [
-    "go-task-bin"
-]
+develop = []
 
 [tool.coverage.run]
 omit = [

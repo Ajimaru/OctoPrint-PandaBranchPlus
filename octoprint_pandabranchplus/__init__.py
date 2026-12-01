@@ -1,6 +1,8 @@
 import logging
 import threading
 import time
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as _pkg_version
 from typing import TYPE_CHECKING
 
 import flask
@@ -19,13 +21,18 @@ from octoprint.access.permissions import Permissions
 from octoprint.events import Events
 
 from . import panda_ws, rules
-from ._version import VERSION as _PLUGIN_VERSION
 from .hardware import CHANNEL_LAYOUT
 
 if TYPE_CHECKING:
     from octoprint.plugin import PluginSettings
     from octoprint.plugin.core import PluginManager
     from octoprint.printer import PrinterInterface
+
+# Version lives in pyproject.toml; read it back from the package metadata.
+try:
+    _PLUGIN_VERSION = _pkg_version("OctoPrint-PandaBranchPlus")
+except PackageNotFoundError:
+    _PLUGIN_VERSION = "0.0.0+unknown"
 
 # The five printer states the automation matrix maps to on/off/ignore.
 PRINTER_STATES = ["idle", "prepare", "printing", "paused", "error"]

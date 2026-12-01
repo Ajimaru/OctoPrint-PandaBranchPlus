@@ -272,7 +272,7 @@ Please also follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 AGPL-3.0-or-later — see [LICENSE](LICENSE) for details.
 
-See [AUTHORS.md](AUTHORS.md) for acknowledgements and [CHANGELOG.md](CHANGELOG.md)
+See [Credits](#credits) for acknowledgements and [CHANGELOG.md](CHANGELOG.md)
 for release history.
 
 ## Support
@@ -293,10 +293,14 @@ OctoPrint systeminfo bundle when opening a bug report.
 - **Development**: Built following
   [OctoPrint Plugin Guidelines](https://docs.octoprint.org/en/main/plugins/index.html)
 - **Hardware**: [Panda Branch Plus](https://global.bttwiki.com/Panda_Branch_Plus.html)
-  by BIQU / BigTreeTech
+  by BIQU / BigTreeTech; its WebSocket protocol was reverse-engineered against
+  the device's own web interface
+- **Printer state**: provided by
+  [OctoPrint-BambuConnector](https://github.com/OctoPrint/OctoPrint-BambuConnector)
+  through OctoPrint's standard state machine
 - **Patterns**: Connection handling and live-push patterns adapted from
   [OctoPrint-BambuCam](https://github.com/Ajimaru/OctoPrint-BambuCam)
-- **Contributors**: See [AUTHORS.md](AUTHORS.md)
+- **Author and maintainer**: [Ajimaru](https://github.com/Ajimaru)
 
 ## 100% Badge Coverage
 
