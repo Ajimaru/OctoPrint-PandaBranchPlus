@@ -2,12 +2,11 @@
 
 ## Versioning
 
-The single version source is `octoprint_pandabranchplus/_version.py`, bumped
-with the local toolkit (`bump_control.sh`, which drives `bump-my-version`).
-`pyproject.toml` and the plugin's `__plugin_version__` follow from it.
+The single version source is `version` in `pyproject.toml`; bump it there by
+hand. The plugin's `__plugin_version__` is read back from the installed
+package metadata (`0.0.0+unknown` when the package is not installed).
 
-Dev builds carry a `devN` suffix; a `+unknown` local part appears when the
-build runs outside a git checkout with history.
+Dev builds carry a `devN` suffix.
 
 ## Flow
 

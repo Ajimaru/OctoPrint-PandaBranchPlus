@@ -19,7 +19,7 @@
 [![Made with Love][badge-love]](https://github.com/Ajimaru/OctoPrint-PandaBranchPlus)
 
 [badge-license]: https://img.shields.io/github/license/Ajimaru/OctoPrint-PandaBranchPlus?style=flat-square&logo=gnu&logoColor=white
-[badge-python]: https://img.shields.io/badge/python-3.9%2B-blue.svg?style=flat-square&logo=python&logoColor=white
+[badge-python]: https://img.shields.io/badge/python-3.9--3.15-blue.svg?style=flat-square&logo=python&logoColor=white
 [badge-octoprint]: https://img.shields.io/badge/OctoPrint-1.10.0%2B-blue.svg?style=flat-square&logo=octoprint&logoColor=white
 [badge-release]: https://img.shields.io/github/v/release/Ajimaru/OctoPrint-PandaBranchPlus?style=flat-square&logo=github&logoColor=white
 [badge-prerelease]: https://img.shields.io/github/v/release/Ajimaru/OctoPrint-PandaBranchPlus?include_prereleases&label=prerelease&style=flat-square&logo=github&logoColor=white
@@ -272,7 +272,7 @@ Please also follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 AGPL-3.0-or-later — see [LICENSE](LICENSE) for details.
 
-See [AUTHORS.md](AUTHORS.md) for acknowledgements and [CHANGELOG.md](CHANGELOG.md)
+See [Credits](#credits) for acknowledgements and [CHANGELOG.md](CHANGELOG.md)
 for release history.
 
 ## Support
@@ -293,10 +293,14 @@ OctoPrint systeminfo bundle when opening a bug report.
 - **Development**: Built following
   [OctoPrint Plugin Guidelines](https://docs.octoprint.org/en/main/plugins/index.html)
 - **Hardware**: [Panda Branch Plus](https://global.bttwiki.com/Panda_Branch_Plus.html)
-  by BIQU / BigTreeTech
+  by BIQU / BigTreeTech; its WebSocket protocol was reverse-engineered against
+  the device's own web interface
+- **Printer state**: provided by
+  [OctoPrint-BambuConnector](https://github.com/OctoPrint/OctoPrint-BambuConnector)
+  through OctoPrint's standard state machine
 - **Patterns**: Connection handling and live-push patterns adapted from
   [OctoPrint-BambuCam](https://github.com/Ajimaru/OctoPrint-BambuCam)
-- **Contributors**: See [AUTHORS.md](AUTHORS.md)
+- **Author and maintainer**: [Ajimaru](https://github.com/Ajimaru)
 
 ## 100% Badge Coverage
 
@@ -308,15 +312,9 @@ OctoPrint systeminfo bundle when opening a bug report.
 
 [![CI][b-ci]](https://github.com/Ajimaru/OctoPrint-PandaBranchPlus/actions/workflows/ci.yml?query=branch%3Amain)
 [![Docs workflow][b-docs]](https://github.com/Ajimaru/OctoPrint-PandaBranchPlus/actions/workflows/docs.yml?query=branch%3Amain)
-[![i18n][b-i18n]](https://github.com/Ajimaru/OctoPrint-PandaBranchPlus/actions/workflows/i18n.yml?query=branch%3Amain)
-[![Lint][b-lint]](https://github.com/Ajimaru/OctoPrint-PandaBranchPlus/actions/workflows/lint.yml?query=branch%3Amain)
-[![Bandit SARIF][b-bandit]](https://github.com/Ajimaru/OctoPrint-PandaBranchPlus/actions/workflows/bandit-sarif.yml?query=branch%3Amain)
 
 [b-ci]: https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-PandaBranchPlus/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white
 [b-docs]: https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-PandaBranchPlus/docs.yml?branch=main&style=flat-square&label=Docs&logo=githubactions&logoColor=white
-[b-i18n]: https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-PandaBranchPlus/i18n.yml?branch=main&style=flat-square&label=i18n&logo=githubactions&logoColor=white
-[b-lint]: https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-PandaBranchPlus/lint.yml?branch=main&style=flat-square&label=Lint&logo=githubactions&logoColor=white
-[b-bandit]: https://img.shields.io/github/actions/workflow/status/Ajimaru/OctoPrint-PandaBranchPlus/bandit-sarif.yml?branch=main&style=flat-square&label=Bandit%20SARIF&logo=githubactions&logoColor=white
 
 ### 🧪 2. Code Quality & Formatting
 
@@ -358,7 +356,7 @@ OctoPrint systeminfo bundle when opening a bug report.
 [b-latest]: https://img.shields.io/github/v/release/Ajimaru/OctoPrint-PandaBranchPlus?style=flat-square&logo=github&logoColor=white
 [b-dl]: https://img.shields.io/github/downloads/Ajimaru/OctoPrint-PandaBranchPlus/total.svg?style=flat-square&logo=github&logoColor=white
 [b-pre]: https://img.shields.io/github/v/release/Ajimaru/OctoPrint-PandaBranchPlus?style=flat-square&include_prereleases&label=pre-release&logo=github&logoColor=white
-[b-py]: https://img.shields.io/badge/python-3.9%2B-blue.svg?style=flat-square&logo=python&logoColor=white
+[b-py]: https://img.shields.io/badge/python-3.9--3.15-blue.svg?style=flat-square&logo=python&logoColor=white
 [b-op]: https://img.shields.io/badge/OctoPrint-1.10.0%2B-blue.svg?style=flat-square&logo=octoprint&logoColor=white
 [b-maint]: https://img.shields.io/maintenance/yes/2026?style=flat-square&logo=github&logoColor=white
 

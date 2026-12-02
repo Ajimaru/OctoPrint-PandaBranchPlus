@@ -15,8 +15,8 @@ pytest tests/
   sidebar), template vars.
 
 The test modules run without an OctoPrint installation (`conftest.py`
-provides minimal stubs). CI runs them on Python 3.9–3.13 plus an OctoPrint
-smoke import (1.10.x and devel).
+provides minimal stubs). CI runs them with OctoPrint 1.x on Python 3.9–3.13
+and OctoPrint 2.x on Python 3.9–3.15, and loads the built wheel on both.
 
 ## What is deliberately not unit-tested
 

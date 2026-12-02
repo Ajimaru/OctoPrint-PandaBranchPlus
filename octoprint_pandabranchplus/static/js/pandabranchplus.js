@@ -43,12 +43,8 @@ $(function () {
                 type: ko.observable(ko.utils.unwrapObservable(c.type) || ""),
                 label: ko.observable(ko.utils.unwrapObservable(c.label)),
                 on: ko.observable(false),
-                mode: ko.observable(
-                    ko.utils.unwrapObservable(c.mode) || "auto",
-                ),
-                failsafe: ko.observable(
-                    ko.utils.unwrapObservable(c.failsafe) || "off",
-                ),
+                mode: ko.observable(ko.utils.unwrapObservable(c.mode) || "auto"),
+                failsafe: ko.observable(ko.utils.unwrapObservable(c.failsafe) || "off"),
                 rules: {
                     idle: ko.observable(
                         ko.utils.unwrapObservable(storedRules.idle) || "off",
@@ -57,8 +53,7 @@ $(function () {
                         ko.utils.unwrapObservable(storedRules.prepare) || "off",
                     ),
                     printing: ko.observable(
-                        ko.utils.unwrapObservable(storedRules.printing) ||
-                            "off",
+                        ko.utils.unwrapObservable(storedRules.printing) || "off",
                     ),
                     paused: ko.observable(
                         ko.utils.unwrapObservable(storedRules.paused) || "off",
@@ -115,35 +110,28 @@ $(function () {
 
             // Persist any automation config change right away.
             var sendConfig = function () {
-                OctoPrint.simpleApiCommand(
-                    "pandabranchplus",
-                    "set_channel_config",
-                    {
-                        kind: channel.kind,
-                        id: channel.id,
-                        rules: {
-                            idle: channel.rules.idle(),
-                            prepare: channel.rules.prepare(),
-                            printing: channel.rules.printing(),
-                            paused: channel.rules.paused(),
-                            error: channel.rules.error(),
-                        },
-                        temp_rule: {
-                            enabled: channel.tempRule.enabled(),
-                            sensor: channel.tempRule.sensor(),
-                            threshold:
-                                parseFloat(channel.tempRule.threshold()) || 40,
-                            above: channel.tempRule.above(),
-                        },
-                        failsafe: channel.failsafe(),
+                OctoPrint.simpleApiCommand("pandabranchplus", "set_channel_config", {
+                    kind: channel.kind,
+                    id: channel.id,
+                    rules: {
+                        idle: channel.rules.idle(),
+                        prepare: channel.rules.prepare(),
+                        printing: channel.rules.printing(),
+                        paused: channel.rules.paused(),
+                        error: channel.rules.error(),
                     },
-                );
+                    temp_rule: {
+                        enabled: channel.tempRule.enabled(),
+                        sensor: channel.tempRule.sensor(),
+                        threshold: parseFloat(channel.tempRule.threshold()) || 40,
+                        above: channel.tempRule.above(),
+                    },
+                    failsafe: channel.failsafe(),
+                });
             };
-            ["idle", "prepare", "printing", "paused", "error"].forEach(
-                function (state) {
-                    channel.rules[state].subscribe(sendConfig);
-                },
-            );
+            ["idle", "prepare", "printing", "paused", "error"].forEach(function (state) {
+                channel.rules[state].subscribe(sendConfig);
+            });
             ["enabled", "sensor", "threshold", "above"].forEach(function (key) {
                 channel.tempRule[key].subscribe(sendConfig);
             });
@@ -169,10 +157,7 @@ $(function () {
                 self._applyChannels(data.channels || {});
                 (data.layout || []).forEach(function (entry) {
                     self.channels().forEach(function (channel) {
-                        if (
-                            channel.kind === entry.kind &&
-                            channel.id === entry.id
-                        ) {
+                        if (channel.kind === entry.kind && channel.id === entry.id) {
                             channel.type(entry.type);
                         }
                     });
@@ -275,19 +260,16 @@ $(function () {
                 .done(function (data) {
                     if (data.ok) {
                         self.testResult(
-                            _.sprintf(
-                                gettext("Panda found — %(count)d channels."),
-                                { count: data.channels },
-                            ),
+                            _.sprintf(gettext("Panda found — %(count)d channels."), {
+                                count: data.channels,
+                            }),
                         );
                         self.testResultCss("text-success");
                     } else {
                         var reasons = {
                             no_host: gettext("Please enter a host / IP first."),
                             timeout: gettext("Timeout — host did not answer."),
-                            unreachable: gettext(
-                                "Panda not reachable at this address.",
-                            ),
+                            unreachable: gettext("Panda not reachable at this address."),
                         };
                         self.testResult(
                             reasons[data.reason] || data.detail || data.reason,
@@ -296,9 +278,7 @@ $(function () {
                     }
                 })
                 .fail(function () {
-                    self.testResult(
-                        gettext("Test failed — see the OctoPrint log."),
-                    );
+                    self.testResult(gettext("Test failed — see the OctoPrint log."));
                     self.testResultCss("text-error");
                 })
                 .always(function () {
