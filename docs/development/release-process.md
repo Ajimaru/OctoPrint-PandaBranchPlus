@@ -14,9 +14,11 @@ Dev builds carry a `devN` suffix.
 2. Bump the version, update `CHANGELOG.md`.
 3. Fast-forward `main` to the release state (rebase-only repo — no merge
    commits).
-4. Tag the release; the `release.yaml` workflow builds the distributable zip
-   (`OctoPrint-PandaBranchPlus-latest.zip`) and attaches it, with release
-   notes grouped by the categories in `.github/release.yml`.
+4. Tag the release; the `release.yaml` workflow builds wheel, sdist and the
+   plugin zip (`OctoPrint-PandaBranchPlus-<version>.zip` and
+   `OctoPrint-PandaBranchPlus-latest.zip`) and attaches them to a **draft**
+   release, with notes grouped by the categories in `.github/release.yml`.
+5. Review the draft and publish it by hand.
 
 ## Update channel for users
 
