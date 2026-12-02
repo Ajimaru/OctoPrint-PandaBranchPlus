@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Python 3.9+ (the CI matrix tests 3.9–3.13)
+- Python 3.9 to 3.15 (CI tests every version)
 - Node.js 20 (ESLint/Prettier hooks, JS API docs)
 - A Panda Branch Plus on the same LAN (for end-to-end testing)
 - An OctoPrint instance whose printer state is fed by any connector

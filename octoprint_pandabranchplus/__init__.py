@@ -592,7 +592,7 @@ class PandaBranchPlusPlugin(
 __plugin_name__ = "Panda Branch Plus"
 __plugin_version__ = _PLUGIN_VERSION
 __plugin_author__ = "Ajimaru"
-__plugin_pythoncompat__ = ">=3,<4"
+__plugin_pythoncompat__ = ">=3.9,<3.16"
 
 
 def __plugin_load__():

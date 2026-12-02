@@ -42,7 +42,7 @@ compatibility:
     - macos
     - freebsd
 
-  python: ">=3.9,<4"
+  python: ">=3.9,<3.16"
 ---
 
 Control and automate the **BIQU Panda Branch Plus** power hub from OctoPrint:
