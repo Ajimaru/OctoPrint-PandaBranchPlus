@@ -452,9 +452,7 @@ class PandaBranchPlusPlugin(
         hysteresis = self._settings.get_int(["temp_hysteresis"])
         min_interval = self._settings.get_int(["min_switch_interval"])
         live = self._ws.current_state()
-        self._logger.debug(
-            "Applying channel rules (state=%s, reason=%s)", state, reason
-        )
+        self._logger.debug("Applying channel rules (state=%s, reason=%s)", state, reason)
 
         for channel in self._settings.get(["channels"]):
             key = (channel["kind"], int(channel["id"]))

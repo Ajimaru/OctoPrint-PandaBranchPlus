@@ -47,35 +47,35 @@ $(function () {
                 failsafe: ko.observable(ko.utils.unwrapObservable(c.failsafe) || "off"),
                 rules: {
                     idle: ko.observable(
-                        ko.utils.unwrapObservable(storedRules.idle) || "off",
+                        ko.utils.unwrapObservable(storedRules.idle) || "off"
                     ),
                     prepare: ko.observable(
-                        ko.utils.unwrapObservable(storedRules.prepare) || "off",
+                        ko.utils.unwrapObservable(storedRules.prepare) || "off"
                     ),
                     printing: ko.observable(
-                        ko.utils.unwrapObservable(storedRules.printing) || "off",
+                        ko.utils.unwrapObservable(storedRules.printing) || "off"
                     ),
                     paused: ko.observable(
-                        ko.utils.unwrapObservable(storedRules.paused) || "off",
+                        ko.utils.unwrapObservable(storedRules.paused) || "off"
                     ),
                     error: ko.observable(
-                        ko.utils.unwrapObservable(storedRules.error) || "off",
-                    ),
+                        ko.utils.unwrapObservable(storedRules.error) || "off"
+                    )
                 },
                 tempRule: {
                     enabled: ko.observable(
-                        !!ko.utils.unwrapObservable(storedTemp.enabled),
+                        !!ko.utils.unwrapObservable(storedTemp.enabled)
                     ),
                     sensor: ko.observable(
-                        ko.utils.unwrapObservable(storedTemp.sensor) || "bed",
+                        ko.utils.unwrapObservable(storedTemp.sensor) || "bed"
                     ),
                     threshold: ko.observable(
-                        ko.utils.unwrapObservable(storedTemp.threshold) || 40,
+                        ko.utils.unwrapObservable(storedTemp.threshold) || 40
                     ),
                     above: ko.observable(
-                        ko.utils.unwrapObservable(storedTemp.above) || "on",
-                    ),
-                },
+                        ko.utils.unwrapObservable(storedTemp.above) || "on"
+                    )
+                }
             };
 
             // Sidebar chip: yellow (unknown) until the Panda has reported a
@@ -100,7 +100,7 @@ $(function () {
                 OctoPrint.simpleApiCommand("pandabranchplus", "set_label", {
                     kind: channel.kind,
                     id: channel.id,
-                    label: value,
+                    label: value
                 }).done(function (data) {
                     if (c.label && ko.isObservable(c.label)) {
                         c.label(data.label);
@@ -118,15 +118,15 @@ $(function () {
                         prepare: channel.rules.prepare(),
                         printing: channel.rules.printing(),
                         paused: channel.rules.paused(),
-                        error: channel.rules.error(),
+                        error: channel.rules.error()
                     },
                     temp_rule: {
                         enabled: channel.tempRule.enabled(),
                         sensor: channel.tempRule.sensor(),
                         threshold: parseFloat(channel.tempRule.threshold()) || 40,
-                        above: channel.tempRule.above(),
+                        above: channel.tempRule.above()
                     },
-                    failsafe: channel.failsafe(),
+                    failsafe: channel.failsafe()
                 });
             };
             ["idle", "prepare", "printing", "paused", "error"].forEach(function (state) {
@@ -178,7 +178,7 @@ $(function () {
         // Show/hide the whole sidebar panel per the settings checkbox.
         self._updateSidebarVisibility = function () {
             var enabled = !!ko.utils.unwrapObservable(
-                self._pluginSettings().sidebar_enabled,
+                self._pluginSettings().sidebar_enabled
             );
             $("#sidebar_plugin_pandabranchplus_wrapper").toggle(enabled);
         };
@@ -201,7 +201,7 @@ $(function () {
             OctoPrint.simpleApiCommand("pandabranchplus", "set_mode", {
                 kind: channel.kind,
                 id: channel.id,
-                mode: mode,
+                mode: mode
             });
         };
 
@@ -212,14 +212,14 @@ $(function () {
                 OctoPrint.simpleApiCommand("pandabranchplus", "set_channel", {
                     kind: channel.kind,
                     id: channel.id,
-                    on: !channel.on(),
+                    on: !channel.on()
                 }).done(function (data) {
                     if (!data.ok) {
                         new PNotify({
                             title: gettext("Switching failed"),
                             text: data.detail || data.reason,
                             type: "error",
-                            hide: true,
+                            hide: true
                         });
                     }
                     // The confirmed state arrives via the Panda's broadcast.
@@ -232,12 +232,12 @@ $(function () {
                     title: gettext("Switch on 24V channel?"),
                     message: _.sprintf(
                         gettext(
-                            'This switches on "%(label)s" (%(type)s). Make sure the connected device is safe to power.',
+                            'This switches on "%(label)s" (%(type)s). Make sure the connected device is safe to power.'
                         ),
-                        { label: channel.label(), type: channel.type() },
+                        {label: channel.label(), type: channel.type()}
                     ),
                     proceed: gettext("Switch on"),
-                    onproceed: doSwitch,
+                    onproceed: doSwitch
                 });
             } else {
                 doSwitch();
@@ -255,24 +255,24 @@ $(function () {
             OctoPrint.simpleApiCommand("pandabranchplus", "test_connection", {
                 host: s.host(),
                 port: s.ws_port(),
-                path: s.ws_path(),
+                path: s.ws_path()
             })
                 .done(function (data) {
                     if (data.ok) {
                         self.testResult(
                             _.sprintf(gettext("Panda found — %(count)d channels."), {
-                                count: data.channels,
-                            }),
+                                count: data.channels
+                            })
                         );
                         self.testResultCss("text-success");
                     } else {
                         var reasons = {
                             no_host: gettext("Please enter a host / IP first."),
                             timeout: gettext("Timeout — host did not answer."),
-                            unreachable: gettext("Panda not reachable at this address."),
+                            unreachable: gettext("Panda not reachable at this address.")
                         };
                         self.testResult(
-                            reasons[data.reason] || data.detail || data.reason,
+                            reasons[data.reason] || data.detail || data.reason
                         );
                         self.testResultCss("text-error");
                     }
@@ -306,7 +306,7 @@ $(function () {
         elements: [
             "#tab_plugin_pandabranchplus",
             "#settings_plugin_pandabranchplus",
-            "#sidebar_plugin_pandabranchplus",
-        ],
+            "#sidebar_plugin_pandabranchplus"
+        ]
     });
 });

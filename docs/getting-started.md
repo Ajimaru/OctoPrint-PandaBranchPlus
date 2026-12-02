@@ -19,19 +19,17 @@ source .venv/bin/activate
 pip install --upgrade pip
 # OctoPrint is not a declared dependency (the plugin installs INTO an
 # OctoPrint); install it explicitly for imports, tests and mkdocstrings.
-pip install octoprint pytest flake8 pylint pre-commit
+pip install octoprint pytest pre-commit
 pip install -e .
 
-# Wire up the repo's git hooks (do NOT run `pre-commit install`).
-git config core.hooksPath .githooks
+# Wire up the repo's git hooks.
+pre-commit install
 ```
 
 ## Running the checks
 
 ```bash
 pytest tests/                                  # rule engine + hardware tests
-flake8 octoprint_pandabranchplus/ tests/       # style gate (88 cols)
-pylint octoprint_pandabranchplus tests/*.py    # IDE-grade lint
 pre-commit run --all-files                     # the full hook suite
 ```
 

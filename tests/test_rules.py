@@ -98,9 +98,7 @@ class TestTempRule:
         assert (active, target) == (False, None)
 
     def test_above_off_acts_as_cutoff(self):
-        active, target = evaluate_temp_rule(
-            self.rule(above="off"), {"bed": 80}, False, 2
-        )
+        active, target = evaluate_temp_rule(self.rule(above="off"), {"bed": 80}, False, 2)
         assert (active, target) == (True, "off")
 
 
@@ -136,9 +134,7 @@ class TestCombineLogic:
         )
         assert target == "on"
         # idle says off, temp says on -> off
-        target, _ = resolve_target(
-            self.hot_channel(), "idle", {"bed": 50}, False, "and"
-        )
+        target, _ = resolve_target(self.hot_channel(), "idle", {"bed": 50}, False, "and")
         assert target == "off"
 
     def test_or_needs_one(self):

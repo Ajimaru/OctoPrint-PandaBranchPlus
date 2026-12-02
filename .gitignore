@@ -13,7 +13,7 @@ dist/
 .coverage
 .pytest_cache/
 
-# Node deps (package-lock.json IS committed so `npm ci` is reproducible in CI)
+# Node deps for the JSDoc generation in docs.yml
 node_modules/
 
 # MkDocs build output (deployed to GitHub Pages by docs.yml, never committed)
