@@ -13,14 +13,12 @@ The short version — the full text lives in
 ## Hooks and gates
 
 ```bash
-git config core.hooksPath .githooks   # once, after cloning
+pre-commit install   # once, after cloning
 ```
 
-Do **not** run `pre-commit install` — the repo drives pre-commit through its
-own hook wrapper. The suite includes black, isort, ruff, flake8 (88 cols,
-E203/W503/E265 ignored), pyupgrade, bandit, eslint, prettier, djlint,
-shellcheck, codespell, lessc (compiles + minifies the CSS) and the
-translation sync check.
+The hooks are isort and ruff (lint + format, 90 cols), djlint, prettier,
+codespell, shellcheck and lessc (compiles + minifies the CSS). CI runs the same
+hooks; the translation catalogs are checked by the CI Translations job.
 
 ## Style notes
 

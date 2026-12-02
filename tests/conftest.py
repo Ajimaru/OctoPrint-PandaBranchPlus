@@ -59,14 +59,14 @@ class _PrinterCallback:
     pass
 
 
-setattr(plugin, "SettingsPlugin", _SettingsPlugin)
-setattr(plugin, "AssetPlugin", _AssetPlugin)
-setattr(plugin, "TemplatePlugin", _TemplatePlugin)
-setattr(plugin, "StartupPlugin", _StartupPlugin)
-setattr(plugin, "EventHandlerPlugin", _EventHandlerPlugin)
-setattr(plugin, "SimpleApiPlugin", _SimpleApiPlugin)
-setattr(printer, "PrinterCallback", _PrinterCallback)
-setattr(permissions, "Permissions", object())
+plugin.SettingsPlugin = _SettingsPlugin
+plugin.AssetPlugin = _AssetPlugin
+plugin.TemplatePlugin = _TemplatePlugin
+plugin.StartupPlugin = _StartupPlugin
+plugin.EventHandlerPlugin = _EventHandlerPlugin
+plugin.SimpleApiPlugin = _SimpleApiPlugin
+printer.PrinterCallback = _PrinterCallback
+permissions.Permissions = object()
 
 
 class _Events:
@@ -76,13 +76,13 @@ class _Events:
     PRINT_FAILED = "PRINT_FAILED"
 
 
-setattr(events, "Events", _Events)
+events.Events = _Events
 
 
 # Wire parent/child references used by attribute access.
-setattr(octoprint, "plugin", plugin)
-setattr(octoprint, "printer", printer)
-setattr(octoprint, "filemanager", filemanager)
-setattr(octoprint, "access", access)
-setattr(access, "permissions", permissions)
-setattr(octoprint, "events", events)
+octoprint.plugin = plugin
+octoprint.printer = printer
+octoprint.filemanager = filemanager
+octoprint.access = access
+access.permissions = permissions
+octoprint.events = events

@@ -38,9 +38,9 @@ class TestTemplateConfigs:
         assert [c["type"] for c in configs] == ["tab", "settings", "sidebar"]
 
     def test_sidebar_config(self):
-        sidebar = [
-            c for c in _plugin().get_template_configs() if c["type"] == "sidebar"
-        ][0]
+        sidebar = [c for c in _plugin().get_template_configs() if c["type"] == "sidebar"][
+            0
+        ]
         assert sidebar["name"] == "Panda Branch Plus"
         assert sidebar["icon"] == "fas fa-plug"
 
