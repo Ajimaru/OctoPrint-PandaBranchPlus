@@ -243,12 +243,9 @@ the printer itself. For Bambu Lab printers that state is provided by
 printer and the LAN — the plugin doesn't use that path, but it is documented
 for the curious.)
 
-## Contributing
+## Code of Conduct
 
-Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for
-detailed guidelines and instructions.
-
-Please also follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
 ## License
 
