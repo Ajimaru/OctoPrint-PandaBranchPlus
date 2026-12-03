@@ -1,8 +1,5 @@
 # Contributing
 
-The short version — the full text lives in
-[CONTRIBUTING.md](https://github.com/Ajimaru/OctoPrint-PandaBranchPlus/blob/main/CONTRIBUTING.md).
-
 ## Workflow
 
 - Branch from `dev`, open PRs **into `dev`** (never directly into `main`).
