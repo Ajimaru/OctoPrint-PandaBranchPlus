@@ -9,16 +9,4 @@ dist/
 *.egg*
 .DS_Store
 *.zip
-.ruff_cache/
-.coverage
-.pytest_cache/
-
-# Node deps for the JSDoc generation in docs.yml
-node_modules/
-
-# Local-only tooling configs (not consumed by CI / pre-commit).
-# Editors and local tools read these directly; the GitHub workflows do not.
-.markdownlint.json
-.markdownlintignore
-.snyk
-pyrightconfig.json
+__pycache__/
