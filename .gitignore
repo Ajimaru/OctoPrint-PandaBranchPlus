@@ -16,9 +16,6 @@ dist/
 # Node deps for the JSDoc generation in docs.yml
 node_modules/
 
-# MkDocs build output (deployed to GitHub Pages by docs.yml, never committed)
-site/
-
 # Local-only tooling configs (not consumed by CI / pre-commit).
 # Editors and local tools read these directly; the GitHub workflows do not.
 .markdownlint.json
