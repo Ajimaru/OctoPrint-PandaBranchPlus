@@ -1,10 +1,15 @@
-/*
- * View model for OctoPrint-PandaBranchPlus
+/**
+ * View model for OctoPrint-PandaBranchPlus: channel tab, sidebar chips and settings dialog.
  *
  * Author: Ajimaru
  * License: AGPL-3.0-or-later
  */
 $(function () {
+    /**
+     * View model behind the channel tab, the sidebar panel and the settings dialog.
+     *
+     * @param {Array} parameters - Injected loginStateViewModel and settingsViewModel.
+     */
     function PandaBranchPlusViewModel(parameters) {
         var self = this;
 
@@ -23,11 +28,23 @@ $(function () {
         self.testResult = ko.observable("");
         self.testResultCss = ko.observable("");
 
+        /**
+         * Return the plugin's settings observables.
+         *
+         * @returns {Object} `settings.plugins.pandabranchplus`.
+         */
         self._pluginSettings = function () {
             return self.settingsViewModel.settings.plugins.pandabranchplus;
         };
 
-        // Build one channel card model from its stored settings entry.
+        /**
+         * Build one channel card model from its stored settings entry.
+         *
+         * Label, mode and automation changes are saved through the plugin API right away.
+         *
+         * @param {Object} c - Stored channel entry from the settings.
+         * @returns {Object} Channel model with observables for the card and the sidebar chip.
+         */
         self._buildChannel = function (c) {
             var kind = ko.utils.unwrapObservable(c.kind);
             var id = ko.utils.unwrapObservable(c.id);
@@ -108,7 +125,7 @@ $(function () {
                 });
             });
 
-            // Persist any automation config change right away.
+            /** Save the channel's state matrix, temperature rule and fail-safe. */
             var sendConfig = function () {
                 OctoPrint.simpleApiCommand("pandabranchplus", "set_channel_config", {
                     kind: channel.kind,
@@ -140,6 +157,7 @@ $(function () {
             return channel;
         };
 
+        /** OctoPrint callback: build the channel models from the stored settings. */
         self.onBeforeBinding = function () {
             // The settings template binds against `settings.plugins...`.
             self.settings = self.settingsViewModel.settings;
@@ -149,8 +167,10 @@ $(function () {
             self.channels(cfg.map(self._buildChannel));
         };
 
-        // Pull the current connection + channel state once the UI is up, so a
-        // freshly opened browser shows reality without waiting for a push.
+        /**
+         * OctoPrint callback: load connection state, channel states and hardware layout once,
+         * so a freshly opened browser does not wait for the next push.
+         */
         self.onStartupComplete = function () {
             OctoPrint.simpleApiGet("pandabranchplus").done(function (data) {
                 self.connected(!!data.connected);
@@ -165,6 +185,11 @@ $(function () {
             });
         };
 
+        /**
+         * Copy live channel states into the channel models.
+         *
+         * @param {Object} channels - States by kind and id, e.g. `{usb: {1: 1}}`.
+         */
         self._applyChannels = function (channels) {
             self.channels().forEach(function (channel) {
                 var states = channels[channel.kind];
@@ -175,7 +200,7 @@ $(function () {
             });
         };
 
-        // Show/hide the whole sidebar panel per the settings checkbox.
+        /** Show or hide the sidebar panel according to the settings checkbox. */
         self._updateSidebarVisibility = function () {
             var enabled = !!ko.utils.unwrapObservable(
                 self._pluginSettings().sidebar_enabled
@@ -183,6 +208,7 @@ $(function () {
             $("#sidebar_plugin_pandabranchplus_wrapper").toggle(enabled);
         };
 
+        /** OctoPrint callback: follow the sidebar setting without a page reload. */
         self.onAfterBinding = function () {
             var enabled = self._pluginSettings().sidebar_enabled;
             if (ko.isObservable(enabled)) {
@@ -191,8 +217,14 @@ $(function () {
             self._updateSidebarVisibility();
         };
 
-        // Auto <-> manual. Manual immediately enforces the remembered
-        // manual_on state server-side; auto re-applies the matrix.
+        /**
+         * Switch a channel between auto and manual mode.
+         *
+         * Manual mode enforces the remembered manual state; auto applies the rules again.
+         *
+         * @param {Object} channel - Channel model.
+         * @param {string} mode - `auto` or `manual`.
+         */
         self.setMode = function (channel, mode) {
             if (channel.mode() === mode) {
                 return;
@@ -205,9 +237,13 @@ $(function () {
             });
         };
 
-        // Manual toggle of a channel from the tab. 24V channels ask for
-        // confirmation first when the safety setting is on.
+        /**
+         * Switch a channel by hand; 24V channels ask for confirmation when enabled.
+         *
+         * @param {Object} channel - Channel model.
+         */
         self.toggleChannel = function (channel) {
+            /** Send the switch command and show an error if it fails. */
             var doSwitch = function () {
                 OctoPrint.simpleApiCommand("pandabranchplus", "set_channel", {
                     kind: channel.kind,
@@ -244,9 +280,10 @@ $(function () {
             }
         };
 
-        // Connection test button in settings. Tests the values currently in
-        // the dialog (even unsaved ones), result shown inline next to the
-        // button.
+        /**
+         * Test the connection with the values currently in the dialog, saved or not,
+         * and show the result next to the button.
+         */
         self.testConnection = function () {
             var s = self._pluginSettings();
             self.testing(true);
@@ -286,7 +323,12 @@ $(function () {
                 });
         };
 
-        // Live updates pushed from the plugin (channel state, connection).
+        /**
+         * OctoPrint callback: apply pushed channel states and connection changes.
+         *
+         * @param {string} plugin - Sending plugin's identifier.
+         * @param {Object} data - Push message of type `state` or `connection`.
+         */
         self.onDataUpdaterPluginMessage = function (plugin, data) {
             if (plugin !== "pandabranchplus") {
                 return;
