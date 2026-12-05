@@ -7,6 +7,8 @@ ESP32-S3 power distributor: 5 Type-C and 5 MX3.0 24V channels) from OctoPrint. E
 can follow the printer state, a temperature, or your manual switch. Settings are described
 on the [Configuration](Configuration.md) page.
 
+The interface follows OctoPrint's language setting; English and German are included.
+
 ## How it works
 
 ```mermaid
