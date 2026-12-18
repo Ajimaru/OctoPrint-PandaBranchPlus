@@ -24,7 +24,7 @@
                        title="{{ _('Name this channel after what is plugged into it. Saved automatically.') }}"
                        data-bind="value: label" />
                 <span class="pbp-state" data-bind="css: { on: on(), off: !on() }">
-                    <span data-bind="text: on() ? '{{ _("ON") }}' : '{{ _("OFF") }}'"></span>
+                    <span data-bind="text: on() ? '{{ _('ON') }}' : '{{ _('OFF') }}'"></span>
                 </span>
                 <span class="btn-group">
                     <button type="button"
@@ -43,7 +43,7 @@
                 <button type="button"
                         class="btn btn-mini"
                         title="{{ _('Switch the channel now. In auto mode the rules may switch it back.') }}"
-                        data-bind="click: $parent.toggleChannel, enable: $parent.connected, text: on() ? '{{ _("Switch off") }}' : '{{ _("Switch on") }}'">
+                        data-bind="click: $parent.toggleChannel, enable: $parent.connected, text: on() ? '{{ _('Switch off') }}' : '{{ _('Switch on') }}'">
                 </button>
             </div>
             <!-- Automation body (auto mode only) -->
@@ -118,7 +118,7 @@
                                class="input-mini"
                                step="1"
                                data-bind="value: tempRule.threshold" />
-                        &deg;C &rarr;
+                        °C →
                         <select class="input-small" data-bind="value: tempRule.above">
                             <option value="on">{{ _("On") }}</option>
                             <option value="off">{{ _("Off") }}</option>

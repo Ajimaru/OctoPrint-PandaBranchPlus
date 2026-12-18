@@ -1,6 +1,8 @@
 import logging
 import threading
 import time
+from importlib.metadata import PackageNotFoundError
+from importlib.metadata import version as _pkg_version
 from typing import TYPE_CHECKING
 
 import flask
@@ -19,13 +21,18 @@ from octoprint.access.permissions import Permissions
 from octoprint.events import Events
 
 from . import panda_ws, rules
-from ._version import VERSION as _PLUGIN_VERSION
 from .hardware import CHANNEL_LAYOUT
 
 if TYPE_CHECKING:
     from octoprint.plugin import PluginSettings
     from octoprint.plugin.core import PluginManager
     from octoprint.printer import PrinterInterface
+
+# Version lives in pyproject.toml; read it back from the package metadata.
+try:
+    _PLUGIN_VERSION = _pkg_version("OctoPrint-PandaBranchPlus")
+except PackageNotFoundError:
+    _PLUGIN_VERSION = "0.0.0+unknown"
 
 # The five printer states the automation matrix maps to on/off/ignore.
 PRINTER_STATES = ["idle", "prepare", "printing", "paused", "error"]
@@ -445,9 +452,7 @@ class PandaBranchPlusPlugin(
         hysteresis = self._settings.get_int(["temp_hysteresis"])
         min_interval = self._settings.get_int(["min_switch_interval"])
         live = self._ws.current_state()
-        self._logger.debug(
-            "Applying channel rules (state=%s, reason=%s)", state, reason
-        )
+        self._logger.debug("Applying channel rules (state=%s, reason=%s)", state, reason)
 
         for channel in self._settings.get(["channels"]):
             key = (channel["kind"], int(channel["id"]))
@@ -576,6 +581,20 @@ class PandaBranchPlusPlugin(
                 "user": "Ajimaru",
                 "repo": "OctoPrint-PandaBranchPlus",
                 "current": self._plugin_version,
+                # Pre-releases are offered only on the pre-release channel; its key must
+                # differ from the stable branch, or OctoPrint treats the channel as stable.
+                "stable_branch": {
+                    "name": "Stable",
+                    "branch": "main",
+                    "commitish": ["main"],
+                },
+                "prerelease_branches": [
+                    {
+                        "name": "Pre-release",
+                        "branch": "prerelease",
+                        "commitish": ["main", "dev"],
+                    }
+                ],
                 "pip": "https://github.com/Ajimaru/OctoPrint-PandaBranchPlus"
                 "/archive/{target_version}.zip",
             }
@@ -585,7 +604,7 @@ class PandaBranchPlusPlugin(
 __plugin_name__ = "Panda Branch Plus"
 __plugin_version__ = _PLUGIN_VERSION
 __plugin_author__ = "Ajimaru"
-__plugin_pythoncompat__ = ">=3,<4"
+__plugin_pythoncompat__ = ">=3.9,<3.16"
 
 
 def __plugin_load__():

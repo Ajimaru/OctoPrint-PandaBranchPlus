@@ -54,7 +54,8 @@
                    style="display: none"></i>
                 {{ _("Test connection") }}
             </button>
-            <span class="help-inline" data-bind="text: testResult, css: testResultCss"></span>
+            <span class="help-inline"
+                  data-bind="text: testResult, css: testResultCss"></span>
         </div>
     </div>
     <h4>{{ _("Automation") }}</h4>
@@ -90,7 +91,7 @@
                    min="0"
                    step="1"
                    data-bind="value: settings.plugins.pandabranchplus.temp_hysteresis" />
-            &deg;C
+            °C
             <span class="pbp-help"
                   title="{{ _('Dead band below the threshold before a temperature rule releases — prevents rapid on/off flapping around the threshold.') }}">(?)</span>
         </div>
