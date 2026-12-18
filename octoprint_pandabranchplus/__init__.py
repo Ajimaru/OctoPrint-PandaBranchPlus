@@ -429,7 +429,7 @@ class PandaBranchPlusPlugin(
         """The plugin's canonical printer state (no printer = idle)."""
         try:
             state_id = self._printer.get_state_id()
-        except Exception:
+        except Exception:  # noqa: BLE001
             state_id = None
         return rules.map_octoprint_state(state_id)
 
