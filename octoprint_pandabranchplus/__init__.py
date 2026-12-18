@@ -15,7 +15,7 @@ except ImportError:
     # octoprint.filemanager when it is the first octoprint module imported
     # (only hit outside a running server, e.g. in tests). Importing
     # filemanager first breaks the cycle; the retry below then succeeds.
-    import octoprint.filemanager  # noqa: F401
+    import octoprint.filemanager
     import octoprint.printer
 from octoprint.access.permissions import Permissions
 from octoprint.events import Events
