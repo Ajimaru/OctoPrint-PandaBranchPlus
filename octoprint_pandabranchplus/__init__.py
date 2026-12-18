@@ -15,7 +15,7 @@ except ImportError:
     # octoprint.filemanager when it is the first octoprint module imported
     # (only hit outside a running server, e.g. in tests). Importing
     # filemanager first breaks the cycle; the retry below then succeeds.
-    import octoprint.filemanager  # noqa: F401
+    import octoprint.filemanager
     import octoprint.printer
 from octoprint.access.permissions import Permissions
 from octoprint.events import Events
@@ -429,7 +429,7 @@ class PandaBranchPlusPlugin(
         """The plugin's canonical printer state (no printer = idle)."""
         try:
             state_id = self._printer.get_state_id()
-        except Exception:
+        except Exception:  # noqa: BLE001
             state_id = None
         return rules.map_octoprint_state(state_id)
 

@@ -248,7 +248,7 @@ class PandaWsClient:
                 # after ping_timeout. Dead connections are detected via TCP
                 # keepalive instead (~60s on Linux with the options below).
                 app.run_forever(sockopt=self._keepalive_sockopts())
-            except Exception as exc:
+            except Exception as exc:  # noqa: BLE001
                 self._logger.debug("Panda WS run_forever raised: %s", exc)
             finally:
                 self._ws = None
