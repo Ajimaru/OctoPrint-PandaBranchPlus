@@ -75,3 +75,12 @@ repos:
         args: [--wrapper-quiet, "--clean-css=--s1 --advanced --compatibility=ie8"]
         additional_dependencies: [less-plugin-clean-css]
         files: ^octoprint_pandabranchplus/static/less/.*\.less$
+
+  # Every symbol the wiki's Code Reference renders needs a docstring or JSDoc block.
+  - repo: local
+    hooks:
+      - id: check-code-docs
+        name: check docstrings and JSDoc (wiki code reference)
+        entry: python .github/scripts/check_code_docs.py
+        language: python
+        files: ^octoprint_[^/]+/.*\.(py|js)$
