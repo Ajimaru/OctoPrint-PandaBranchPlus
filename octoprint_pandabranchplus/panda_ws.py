@@ -152,10 +152,12 @@ class PandaWsClient:
 
     @property
     def url(self):
+        """WebSocket URL of the device."""
         return f"ws://{self._host}:{self._port}{self._path}"
 
     @property
     def connected(self):
+        """Whether the WebSocket connection is currently established."""
         return self._connected
 
     def current_state(self):
