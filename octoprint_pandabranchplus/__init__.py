@@ -1,3 +1,9 @@
+"""OctoPrint-PandaBranchPlus: control the Panda Branch Plus power channels.
+
+Connects to the device over WebSocket, shows and switches its channels and
+switches them automatically by printer state and temperature rules.
+"""
+
 import logging
 import threading
 import time
@@ -80,6 +86,8 @@ class PandaBranchPlusPlugin(
     # override on_printer_add_temperature).
     octoprint.printer.PrinterCallback,
 ):
+    """OctoPrint plugin for the Panda Branch Plus power distribution box."""
+
     # Injected by OctoPrint when the plugin loads (the base class initializes
     # them to None, which is what type checkers would otherwise infer).
     _identifier: str
@@ -106,6 +114,7 @@ class PandaBranchPlusPlugin(
     # SettingsPlugin mixin
 
     def get_settings_defaults(self):
+        """Return the default plugin settings."""
         return {
             # Connection
             "host": "",
@@ -133,6 +142,7 @@ class PandaBranchPlusPlugin(
     # TemplatePlugin mixin
 
     def get_template_configs(self):
+        """Register the tab, settings and sidebar templates."""
         return [
             {"type": "tab", "name": "Panda Branch Plus"},
             {"type": "settings", "name": "Panda Branch Plus"},
@@ -140,10 +150,12 @@ class PandaBranchPlusPlugin(
         ]
 
     def is_template_autoescaped(self):
+        """Enable autoescaping for the plugin's templates."""
         # Our templates only ever render _() strings and KO bindings.
         return True
 
     def get_template_vars(self):
+        """Expose the channel layout and printer states to the templates."""
 
         # Expose the fixed hardware layout so the tab can render type badges
         # without hardcoding them in the template.
@@ -155,6 +167,7 @@ class PandaBranchPlusPlugin(
     # AssetPlugin mixin
 
     def get_assets(self):
+        """Return the plugin's JavaScript, CSS and LESS assets."""
         return {
             "js": ["js/pandabranchplus.js"],
             "css": ["css/pandabranchplus.css"],
@@ -162,6 +175,7 @@ class PandaBranchPlusPlugin(
         }
 
     def on_settings_save(self, data):
+        """Save the settings and reconnect when the connection settings changed."""
         old = self._connection_settings()
         octoprint.plugin.SettingsPlugin.on_settings_save(self, data)
         self._apply_log_level()
@@ -175,12 +189,14 @@ class PandaBranchPlusPlugin(
     # StartupPlugin mixin
 
     def on_after_startup(self):
+        """Apply the log level, register the temperature callback and connect."""
         self._apply_log_level()
         # Temperature feed for the temp rules (on_printer_add_temperature).
         self._printer.register_callback(self)
         self._restart_ws()
 
     def on_shutdown(self):
+        """Apply the shutdown failsafe and close the WebSocket connection."""
         self._apply_failsafe("shutdown")
         self._stop_ws()
 
@@ -247,6 +263,7 @@ class PandaBranchPlusPlugin(
     # EventHandlerPlugin mixin
 
     def on_event(self, event, payload):
+        """Re-apply the channel rules on printer state and connection events."""
         # PrinterStateChanged covers the whole print lifecycle (the canonical
         # state is re-derived from the printer anyway); Connected/Disconnected
         # matter because "no printer" counts as idle.
@@ -261,6 +278,11 @@ class PandaBranchPlusPlugin(
     # PrinterCallback (registered in on_after_startup)
 
     def on_printer_add_temperature(self, data):
+        """Store the latest temperatures and apply rules if a temperature rule is active.
+
+        Args:
+            data: Temperature sample with ``bed``, ``tool0`` and ``chamber`` entries.
+        """
         # data: {"time": .., "bed": {"actual": ..}, "tool0": {..}, "chamber": {..}}
         for source, key in (("bed", "bed"), ("tool0", "tool"), ("chamber", "chamber")):
             entry = data.get(source)
@@ -277,6 +299,7 @@ class PandaBranchPlusPlugin(
     # SimpleApiPlugin mixin
 
     def get_api_commands(self):
+        """Return the simple API commands and their required parameters."""
         return {
             "set_channel": ["kind", "id", "on"],  # manual toggle
             "set_mode": ["kind", "id", "mode"],  # auto <-> manual
@@ -286,10 +309,12 @@ class PandaBranchPlusPlugin(
         }
 
     def is_api_protected(self):
+        """Keep power switching behind OctoPrint's authentication."""
         # Power switching stays behind OctoPrint's authentication.
         return True
 
     def on_api_get(self, request):
+        """Return connection status, last known channel states and the channel layout."""
         # Initial state for the tab: connection status + last known channels.
         if not Permissions.STATUS.can():
             flask.abort(403)
@@ -300,6 +325,11 @@ class PandaBranchPlusPlugin(
         )
 
     def on_api_command(self, command, data):
+        """Handle a simple API command; requires the control permission.
+
+        ``test_connection`` tests the given (or stored) host; the other commands
+        switch, configure or rename a channel.
+        """
         if not Permissions.CONTROL.can():
             flask.abort(403)
 
@@ -573,6 +603,7 @@ class PandaBranchPlusPlugin(
     # Softwareupdate hook
 
     def get_update_information(self):
+        """Provide the softwareupdate check configuration for this plugin."""
         return {
             "pandabranchplus": {
                 "displayName": "Panda Branch Plus",
