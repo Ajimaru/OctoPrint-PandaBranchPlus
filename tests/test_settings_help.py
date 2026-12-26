@@ -32,6 +32,20 @@ def test_settings_use_the_help_icons_only():
     assert 'data-toggle="tooltip"' not in html
 
 
+def test_the_tab_uses_the_same_help_icons():
+    html = (PACKAGE_DIR / "templates/pandabranchplus_tab.jinja2").read_text(
+        encoding="utf-8"
+    )
+
+    assert f'<span class="{PREFIX}"' in html
+    assert html.count("{{ help(") == 2
+    assert "(?)" not in html
+    assert "pbp-help" not in html
+    # A browser tooltip around an icon would show up next to its help bubble.
+    assert '<div class="pbp-matrix">' in html
+    assert '<div class="pbp-temp">' in html
+
+
 def test_settings_sections_have_a_thin_line():
     html = TEMPLATE.read_text(encoding="utf-8")
     styles = (PACKAGE_DIR / "static/css/settings_help.css").read_text(encoding="utf-8")

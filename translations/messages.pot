@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OctoPrint-PandaBranchPlus 0.2.3\n"
 "Report-Msgid-Bugs-To: i18n@octoprint.org\n"
-"POT-Creation-Date: 2026-12-26 15:27+0100\n"
+"POT-Creation-Date: 2026-12-26 16:11+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,24 +23,24 @@ msgid "State unknown"
 msgstr ""
 
 #: octoprint_pandabranchplus/static/js/pandabranchplus.js:112
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:56
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:64
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:72
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:80
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:88
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:99
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:123
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:62
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:70
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:78
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:86
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:94
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:103
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:126
 msgid "On"
 msgstr ""
 
 #: octoprint_pandabranchplus/static/js/pandabranchplus.js:112
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:57
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:65
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:73
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:81
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:89
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:98
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:124
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:63
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:71
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:79
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:87
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:95
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:102
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:127
 msgid "Off"
 msgstr ""
 
@@ -60,7 +60,7 @@ msgid ""
 msgstr ""
 
 #: octoprint_pandabranchplus/static/js/pandabranchplus.js:275
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:46
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:53
 msgid "Switch on"
 msgstr ""
 
@@ -289,128 +289,128 @@ msgstr ""
 msgid "how to use the plugin"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:8
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:14
 msgid "Panda Branch Plus"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:10
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:16
 msgid ""
 "Assign a function to each of the 10 power channels and automate them "
 "based on the printer state."
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:15
-msgid "Panda disconnected — channels are holding their last state."
-msgstr ""
-
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:24
-msgid "Name this channel after what is plugged into it. Saved automatically."
-msgstr ""
-
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:27
-msgid "ON"
-msgstr ""
-
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:27
-msgid "OFF"
-msgstr ""
-
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:32
-msgid "Automation: the channel follows the state matrix below."
-msgstr ""
-
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:34
-msgid "Auto"
-msgstr ""
-
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:38
-msgid "Manual: you switch the channel yourself, automation keeps its hands off."
-msgstr ""
-
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:40
-msgid "Manual"
-msgstr ""
-
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:45
-msgid "Switch the channel now. In auto mode the rules may switch it back."
-msgstr ""
-
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:46
-msgid "Switch off"
-msgstr ""
-
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:52
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:17
 msgid ""
 "For each printer state: switch the channel on, off, or leave it as it is "
 "(ignore)."
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:54
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:22
+msgid "Panda disconnected — channels are holding their last state."
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:31
+msgid "Name this channel after what is plugged into it. Saved automatically."
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:34
+msgid "ON"
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:34
+msgid "OFF"
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:39
+msgid "Automation: the channel follows the state matrix below."
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:41
+msgid "Auto"
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:45
+msgid "Manual: you switch the channel yourself, automation keeps its hands off."
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:47
+msgid "Manual"
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:52
+msgid "Switch the channel now. In auto mode the rules may switch it back."
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:53
+msgid "Switch off"
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:60
 msgid "Idle"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:58
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:66
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:74
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:82
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:90
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:64
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:72
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:80
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:88
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:96
 msgid "Ignore"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:62
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:68
 msgid "Preparing"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:70
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:76
 msgid "Printing"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:78
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:84
 msgid "Paused"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:86
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:92
 msgid "Error"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:94
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:100
+msgid "Failsafe"
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:100
 msgid ""
 "What the channel falls back to when OctoPrint shuts down. Hold keeps the "
 "current state."
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:95
-msgid "Failsafe"
-msgstr ""
-
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:100
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:104
 msgid "Hold"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:105
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:111
+msgid "Temperature rule"
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:111
 msgid ""
 "Optional temperature rule: switches the channel when the sensor crosses "
 "the threshold (with hysteresis). How it combines with the state matrix is"
 " a global setting."
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:108
-msgid "Temperature rule"
-msgstr ""
-
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:112
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:115
 msgid "Bed"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:113
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:116
 msgid "Tool"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:114
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:117
 msgid "Chamber"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:116
+#: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:119
 msgid "above"
 msgstr ""
 

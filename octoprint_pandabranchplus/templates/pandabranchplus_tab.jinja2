@@ -4,10 +4,17 @@
    No own wrapper id: OctoPrint already renders the surrounding
    <div id="tab_plugin_pandabranchplus"> (the tab pane) itself.
    Bindings live in static/js/pandabranchplus.js. #}
+{# help(text): "?" icon with a help bubble, see static/js/settings_help.js. #}
+{% macro help(text) -%}
+    &nbsp;<span class="pandabranchplus_help"
+                tabindex="0"
+                role="note">?<span class="pandabranchplus_help_text">{{ text }}</span></span>
+{%- endmacro %}
 <div class="row-fluid">
     <h3>{{ _("Panda Branch Plus") }}</h3>
     <p class="muted">
         {{ _("Assign a function to each of the 10 power channels and automate them based on the printer state.") }}
+        {{ _("For each printer state: switch the channel on, off, or leave it as it is (ignore).") }}
     </p>
     <!-- Disconnect banner (shown when the Panda WebSocket is down) -->
     <div class="alert alert-warning"
@@ -48,8 +55,7 @@
             </div>
             <!-- Automation body (auto mode only) -->
             <div class="pbp-body" data-bind="visible: mode() === 'auto'">
-                <div class="pbp-matrix"
-                     title="{{ _('For each printer state: switch the channel on, off, or leave it as it is (ignore).') }}">
+                <div class="pbp-matrix">
                     <div class="pbp-matrix-cell">
                         <label>{{ _("Idle") }}</label>
                         <select class="input-small" data-bind="value: rules.idle">
@@ -91,9 +97,7 @@
                         </select>
                     </div>
                     <div class="pbp-matrix-cell">
-                        <label title="{{ _('What the channel falls back to when OctoPrint shuts down. Hold keeps the current state.') }}">
-                            {{ _("Failsafe") }} <span class="pbp-help">(?)</span>
-                        </label>
+                        <label>{{ _("Failsafe") }}{{ help(_('What the channel falls back to when OctoPrint shuts down. Hold keeps the current state.')) }}</label>
                         <select class="input-small" data-bind="value: failsafe">
                             <option value="off">{{ _("Off") }}</option>
                             <option value="on">{{ _("On") }}</option>
@@ -101,11 +105,10 @@
                         </select>
                     </div>
                 </div>
-                <div class="pbp-temp"
-                     title="{{ _('Optional temperature rule: switches the channel when the sensor crosses the threshold (with hysteresis). How it combines with the state matrix is a global setting.') }}">
+                <div class="pbp-temp">
                     <label class="checkbox inline">
                         <input type="checkbox" data-bind="checked: tempRule.enabled" />
-                        {{ _("Temperature rule") }} <span class="pbp-help">(?)</span>
+                        {{ _("Temperature rule") }}{{ help(_('Optional temperature rule: switches the channel when the sensor crosses the threshold (with hysteresis). How it combines with the state matrix is a global setting.')) }}
                     </label>
                     <span data-bind="visible: tempRule.enabled">
                         <select class="input-small" data-bind="value: tempRule.sensor">
