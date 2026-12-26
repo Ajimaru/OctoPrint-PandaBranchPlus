@@ -14,6 +14,8 @@ itself (not the printer; there is no auto-detect) and click **Test connection**.
 uses the values currently in the dialog, including unsaved ones, and reports the number of
 channels it found.
 
+The options are on the **Settings** tab of the dialog, the **Info** tab links to this wiki.
+
 <img src="../assets/img/settings.png" width="640" alt="Panda Branch Plus settings dialog">
 
 > [!WARNING]

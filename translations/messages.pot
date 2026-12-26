@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OctoPrint-PandaBranchPlus 0.2.3\n"
 "Report-Msgid-Bugs-To: i18n@octoprint.org\n"
-"POT-Creation-Date: 2026-12-26 13:54+0100\n"
+"POT-Creation-Date: 2026-12-26 15:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -89,176 +89,204 @@ msgstr ""
 msgid "Version"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:23
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:26
+msgid "Settings"
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:30
+msgid "Info"
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:35
 msgid "Connection"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:25
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:37
 msgid "Panda host / IP"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:25
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:37
 msgid ""
 "The IP or hostname of the Panda Branch Plus itself (not the printer). "
 "Enter it manually — there is no auto-detect."
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:33
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:45
 msgid "WebSocket port / path"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:33
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:45
 msgid "Advanced — only if firmware differs."
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:44
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:56
 msgid "Reconnect delay (min / max)"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:44
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:56
 msgid ""
 "Backoff window between reconnect attempts when the Panda is unreachable. "
 "The delay doubles from min to max."
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:54
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:111
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:66
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:123
 msgid "seconds"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:65
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:77
 msgid "Test connection"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:71
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:83
 msgid "Automation"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:77
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:89
 msgid "Automation enabled"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:77
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:89
 msgid ""
 "Master switch. When off, no rule ever switches a channel — manual control"
 " keeps working."
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:82
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:94
 msgid "Combine state and temperature rule"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:82
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:94
 msgid ""
 "What happens when a channel has both a state rule and a temperature rule."
 " Override: while the temperature rule is active it wins; otherwise the "
 "matrix decides."
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:86
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:98
 msgid "Temperature rule overrides the matrix"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:87
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:99
 msgid "Both must say on (AND)"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:88
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:100
 msgid "Either may say on (OR)"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:93
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:105
 msgid "Temperature hysteresis"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:93
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:105
 msgid ""
 "Dead band below the threshold before a temperature rule releases — "
 "prevents rapid on/off flapping around the threshold."
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:104
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:116
 msgid "Minimum switch interval"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:104
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:116
 msgid ""
 "Rate limit per channel: automation will not switch the same channel again"
 " within this interval."
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:114
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:126
 msgid "Safety"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:120
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:132
 msgid "Confirm before manually switching on 24V channels"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:120
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:132
 msgid ""
 "Shows a confirmation dialog before a manual switch-on of an MX3.0 24V "
 "channel — that is where heaters and pumps live."
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:125
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:137
 msgid "On plugin startup"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:125
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:137
 msgid ""
 "What happens to the channels when the plugin first connects to the Panda "
 "after OctoPrint starts."
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:129
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:141
 msgid "Apply rules (leave manual channels alone)"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:130
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:142
 msgid "Switch everything off first, then apply rules"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:131
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:143
 msgid "Restore manual channels, then apply rules"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:135
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:147
 msgid "Interface"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:141
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:153
 msgid "Show channel status in the sidebar"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:141
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:153
 msgid ""
 "Minimal sidebar panel with one chip per channel: red border = on, green ="
 " off, yellow = state unknown."
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:145
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:157
 msgid "Diagnostics"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:151
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:163
 msgid "Debug logging"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:151
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:163
 msgid ""
 "Verbose plugin log (rule evaluations, reconnects). Find it under Settings"
 " → Logging → octoprint.plugins.pandabranchplus."
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:156
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:168
 msgid "Log raw WebSocket frames"
 msgstr ""
 
-#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:156
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:168
 msgid ""
 "Logs every frame exchanged with the Panda at debug level. Only for "
 "protocol diagnostics — noisy."
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:174
+msgid "Documentation"
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:179
+msgid "Configuration"
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:180
+msgid "what each setting does"
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:185
+msgid "User Guide"
+msgstr ""
+
+#: octoprint_pandabranchplus/templates/pandabranchplus_settings.jinja2:186
+msgid "how to use the plugin"
 msgstr ""
 
 #: octoprint_pandabranchplus/templates/pandabranchplus_tab.jinja2:8
