@@ -1,8 +1,14 @@
 {# Panda Branch Plus — settings dialog.
    Connection / Automation / Safety / Interface / Diagnostics, per the design
-   in .ideas/channel-automation-plan.md. Help texts use (?) title tooltips.
+   in .ideas/channel-automation-plan.md. Help texts use the help() macro below.
    No own wrapper id: OctoPrint already renders the surrounding
    <div id="settings_plugin_pandabranchplus"> (the dialog pane) itself. #}
+{# help(text): "?" icon with a help bubble, see static/js/settings_help.js. #}
+{% macro help(text) -%}
+    &nbsp;<span class="pandabranchplus_help"
+                tabindex="0"
+                role="note">?<span class="pandabranchplus_help_text">{{ text }}</span></span>
+{%- endmacro %}
 <h2 style="font-size: 26px">
     <img src="{{ url_for('plugin.pandabranchplus.static', filename='img/pandabranchplus.svg') }}"
          alt=""
@@ -16,18 +22,15 @@
 <form class="form-horizontal">
     <h4>{{ _("Connection") }}</h4>
     <div class="control-group">
-        <label class="control-label">{{ _("Panda host / IP") }}</label>
+        <label class="control-label">{{ _("Panda host / IP") }}{{ help(_('The IP or hostname of the Panda Branch Plus itself (not the printer). Enter it manually — there is no auto-detect.')) }}</label>
         <div class="controls">
             <input type="text"
                    class="input-medium"
-                   data-bind="value: settings.plugins.pandabranchplus.host"
-                   title="{{ _('The IP or hostname of the Panda Branch Plus itself (not the printer). Enter it manually — there is no auto-detect.') }}" />
-            <span class="pbp-help"
-                  title="{{ _('The IP or hostname of the Panda Branch Plus itself (not the printer). Enter it manually — there is no auto-detect.') }}">(?)</span>
+                   data-bind="value: settings.plugins.pandabranchplus.host" />
         </div>
     </div>
     <div class="control-group">
-        <label class="control-label">{{ _("WebSocket port / path") }}</label>
+        <label class="control-label">{{ _("WebSocket port / path") }}{{ help(_("Advanced — only if firmware differs.")) }}</label>
         <div class="controls">
             <input type="number"
                    class="input-mini"
@@ -35,11 +38,10 @@
             <input type="text"
                    class="input-small"
                    data-bind="value: settings.plugins.pandabranchplus.ws_path" />
-            <span class="help-inline">{{ _("Advanced — only if firmware differs.") }}</span>
         </div>
     </div>
     <div class="control-group">
-        <label class="control-label">{{ _("Reconnect delay (min / max)") }}</label>
+        <label class="control-label">{{ _("Reconnect delay (min / max)") }}{{ help(_('Backoff window between reconnect attempts when the Panda is unreachable. The delay doubles from min to max.')) }}</label>
         <div class="controls">
             <input type="number"
                    class="input-mini"
@@ -50,8 +52,6 @@
                    min="1"
                    data-bind="value: settings.plugins.pandabranchplus.reconnect_max" />
             {{ _("seconds") }}
-            <span class="pbp-help"
-                  title="{{ _('Backoff window between reconnect attempts when the Panda is unreachable. The delay doubles from min to max.') }}">(?)</span>
         </div>
     </div>
     <div class="control-group">
@@ -74,14 +74,12 @@
             <label class="checkbox">
                 <input type="checkbox"
                        data-bind="checked: settings.plugins.pandabranchplus.automation_enabled" />
-                {{ _("Automation enabled") }}
-                <span class="pbp-help"
-                      title="{{ _('Master switch. When off, no rule ever switches a channel — manual control keeps working.') }}">(?)</span>
+                {{ _("Automation enabled") }}{{ help(_('Master switch. When off, no rule ever switches a channel — manual control keeps working.')) }}
             </label>
         </div>
     </div>
     <div class="control-group">
-        <label class="control-label">{{ _("Combine state and temperature rule") }}</label>
+        <label class="control-label">{{ _("Combine state and temperature rule") }}{{ help(_('What happens when a channel has both a state rule and a temperature rule. Override: while the temperature rule is active it wins; otherwise the matrix decides.')) }}</label>
         <div class="controls">
             <select class="pbp-select-auto"
                     data-bind="value: settings.plugins.pandabranchplus.combine_logic">
@@ -89,12 +87,10 @@
                 <option value="and">{{ _("Both must say on (AND)") }}</option>
                 <option value="or">{{ _("Either may say on (OR)") }}</option>
             </select>
-            <span class="pbp-help"
-                  title="{{ _('What happens when a channel has both a state rule and a temperature rule. Override: while the temperature rule is active it wins; otherwise the matrix decides.') }}">(?)</span>
         </div>
     </div>
     <div class="control-group">
-        <label class="control-label">{{ _("Temperature hysteresis") }}</label>
+        <label class="control-label">{{ _("Temperature hysteresis") }}{{ help(_('Dead band below the threshold before a temperature rule releases — prevents rapid on/off flapping around the threshold.')) }}</label>
         <div class="controls">
             <input type="number"
                    class="input-mini"
@@ -102,12 +98,10 @@
                    step="1"
                    data-bind="value: settings.plugins.pandabranchplus.temp_hysteresis" />
             °C
-            <span class="pbp-help"
-                  title="{{ _('Dead band below the threshold before a temperature rule releases — prevents rapid on/off flapping around the threshold.') }}">(?)</span>
         </div>
     </div>
     <div class="control-group">
-        <label class="control-label">{{ _("Minimum switch interval") }}</label>
+        <label class="control-label">{{ _("Minimum switch interval") }}{{ help(_('Rate limit per channel: automation will not switch the same channel again within this interval.')) }}</label>
         <div class="controls">
             <input type="number"
                    class="input-mini"
@@ -115,8 +109,6 @@
                    step="1"
                    data-bind="value: settings.plugins.pandabranchplus.min_switch_interval" />
             {{ _("seconds") }}
-            <span class="pbp-help"
-                  title="{{ _('Rate limit per channel: automation will not switch the same channel again within this interval.') }}">(?)</span>
         </div>
     </div>
     <h4>{{ _("Safety") }}</h4>
@@ -125,14 +117,12 @@
             <label class="checkbox">
                 <input type="checkbox"
                        data-bind="checked: settings.plugins.pandabranchplus.confirm_high_power" />
-                {{ _("Confirm before manually switching on 24V channels") }}
-                <span class="pbp-help"
-                      title="{{ _('Shows a confirmation dialog before a manual switch-on of an MX3.0 24V channel — that is where heaters and pumps live.') }}">(?)</span>
+                {{ _("Confirm before manually switching on 24V channels") }}{{ help(_('Shows a confirmation dialog before a manual switch-on of an MX3.0 24V channel — that is where heaters and pumps live.')) }}
             </label>
         </div>
     </div>
     <div class="control-group">
-        <label class="control-label">{{ _("On plugin startup") }}</label>
+        <label class="control-label">{{ _("On plugin startup") }}{{ help(_('What happens to the channels when the plugin first connects to the Panda after OctoPrint starts.')) }}</label>
         <div class="controls">
             <select class="pbp-select-auto"
                     data-bind="value: settings.plugins.pandabranchplus.startup_behaviour">
@@ -140,8 +130,6 @@
                 <option value="all_off">{{ _("Switch everything off first, then apply rules") }}</option>
                 <option value="restore">{{ _("Restore manual channels, then apply rules") }}</option>
             </select>
-            <span class="pbp-help"
-                  title="{{ _('What happens to the channels when the plugin first connects to the Panda after OctoPrint starts.') }}">(?)</span>
         </div>
     </div>
     <h4>{{ _("Interface") }}</h4>
@@ -150,9 +138,7 @@
             <label class="checkbox">
                 <input type="checkbox"
                        data-bind="checked: settings.plugins.pandabranchplus.sidebar_enabled" />
-                {{ _("Show channel status in the sidebar") }}
-                <span class="pbp-help"
-                      title="{{ _('Minimal sidebar panel with one chip per channel: red border = on, green = off, yellow = state unknown.') }}">(?)</span>
+                {{ _("Show channel status in the sidebar") }}{{ help(_('Minimal sidebar panel with one chip per channel: red border = on, green = off, yellow = state unknown.')) }}
             </label>
         </div>
     </div>
@@ -162,16 +148,12 @@
             <label class="checkbox">
                 <input type="checkbox"
                        data-bind="checked: settings.plugins.pandabranchplus.debug_logging" />
-                {{ _("Debug logging") }}
-                <span class="pbp-help"
-                      title="{{ _('Verbose plugin log (rule evaluations, reconnects). Find it under Settings → Logging → octoprint.plugins.pandabranchplus.') }}">(?)</span>
+                {{ _("Debug logging") }}{{ help(_('Verbose plugin log (rule evaluations, reconnects). Find it under Settings → Logging → octoprint.plugins.pandabranchplus.')) }}
             </label>
             <label class="checkbox">
                 <input type="checkbox"
                        data-bind="checked: settings.plugins.pandabranchplus.frame_log" />
-                {{ _("Log raw WebSocket frames") }}
-                <span class="pbp-help"
-                      title="{{ _('Logs every frame exchanged with the Panda at debug level. Only for protocol diagnostics — noisy.') }}">(?)</span>
+                {{ _("Log raw WebSocket frames") }}{{ help(_('Logs every frame exchanged with the Panda at debug level. Only for protocol diagnostics — noisy.')) }}
             </label>
         </div>
     </div>

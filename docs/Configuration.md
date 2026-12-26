@@ -49,7 +49,8 @@ channels it found.
 | Debug logging                 | `debug_logging`      | off     | Plugin log at DEBUG: rule evaluations, reconnects.                       |
 | Frame log                     | `frame_log`          | off     | Log every raw WebSocket frame. Noisy, for protocol diagnostics only.     |
 
-Every field in the dialog has a **(?)** tooltip.
+The **?** icon next to a field shows its help: hover over it, tap it or focus it with the
+keyboard.
 
 ## Per-channel settings (plugin tab)
 
