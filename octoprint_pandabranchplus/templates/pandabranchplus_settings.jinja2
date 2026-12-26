@@ -3,6 +3,16 @@
    in .ideas/channel-automation-plan.md. Help texts use (?) title tooltips.
    No own wrapper id: OctoPrint already renders the surrounding
    <div id="settings_plugin_pandabranchplus"> (the dialog pane) itself. #}
+<h2 style="font-size: 26px">
+    <img src="{{ url_for('plugin.pandabranchplus.static', filename='img/pandabranchplus.svg') }}"
+         alt=""
+         style="width: auto;
+                height: 32px;
+                vertical-align: calc(0.36em - 16px)">
+    Panda Branch Plus
+    <small style="font-size: 12px">{{ _("Version") }}: {{ plugin_pandabranchplus_version }}</small>
+</h2>
+<hr>
 <form class="form-horizontal">
     <h4>{{ _("Connection") }}</h4>
     <div class="control-group">

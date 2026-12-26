@@ -160,6 +160,7 @@ class PandaBranchPlusPlugin(
         # Expose the fixed hardware layout so the tab can render type badges
         # without hardcoding them in the template.
         return {
+            "version": self._plugin_version,
             "channel_layout": CHANNEL_LAYOUT,
             "printer_states": PRINTER_STATES,
         }
