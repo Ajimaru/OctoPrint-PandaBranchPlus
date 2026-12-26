@@ -45,6 +45,8 @@ class TestTemplateConfigs:
         assert sidebar["icon"] == "fas fa-plug"
 
     def test_template_vars_expose_layout_and_states(self):
-        template_vars = _plugin().get_template_vars()
+        plugin = _plugin()
+        plugin._plugin_version = "1.2.3"
+        template_vars = plugin.get_template_vars()
         assert template_vars["channel_layout"] == CHANNEL_LAYOUT
         assert template_vars["printer_states"] == plugin_module.PRINTER_STATES

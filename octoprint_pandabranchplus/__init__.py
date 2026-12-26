@@ -160,6 +160,7 @@ class PandaBranchPlusPlugin(
         # Expose the fixed hardware layout so the tab can render type badges
         # without hardcoding them in the template.
         return {
+            "version": self._plugin_version,
             "channel_layout": CHANNEL_LAYOUT,
             "printer_states": PRINTER_STATES,
         }
@@ -169,9 +170,9 @@ class PandaBranchPlusPlugin(
     def get_assets(self):
         """Return the plugin's JavaScript, CSS and LESS assets."""
         return {
-            "js": ["js/pandabranchplus.js"],
-            "css": ["css/pandabranchplus.css"],
-            "less": ["less/pandabranchplus.less"],
+            "js": ["js/pandabranchplus.js", "js/settings_help.js"],
+            "css": ["css/pandabranchplus.css", "css/settings_help.css"],
+            "less": ["less/pandabranchplus.less", "less/settings_help.less"],
         }
 
     def on_settings_save(self, data):

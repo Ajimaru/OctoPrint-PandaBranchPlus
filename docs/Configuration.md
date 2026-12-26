@@ -14,6 +14,8 @@ itself (not the printer; there is no auto-detect) and click **Test connection**.
 uses the values currently in the dialog, including unsaved ones, and reports the number of
 channels it found.
 
+The options are on the **Settings** tab of the dialog, the **Info** tab links to this wiki.
+
 <img src="../assets/img/settings.png" width="640" alt="Panda Branch Plus settings dialog">
 
 > [!WARNING]
@@ -49,7 +51,8 @@ channels it found.
 | Debug logging                 | `debug_logging`      | off     | Plugin log at DEBUG: rule evaluations, reconnects.                       |
 | Frame log                     | `frame_log`          | off     | Log every raw WebSocket frame. Noisy, for protocol diagnostics only.     |
 
-Every field in the dialog has a **(?)** tooltip.
+The **?** icon next to a field shows its help: hover over it, tap it or focus it with the
+keyboard.
 
 ## Per-channel settings (plugin tab)
 
