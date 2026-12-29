@@ -54,8 +54,8 @@ COMMAND_CONFIRM_WINDOW = 5.0
 def _default_channel(kind, channel_id):
     """Build the default per-channel config for a hardware channel.
 
-    ``rules`` default to "off" for every state, ``mode`` to auto. New channels
-    inherit the global safe-default (applied at runtime, not stored here).
+    ``rules`` default to "ignore" for every state, ``mode`` to auto: nothing is
+    switched until the user has set a rule, not even on the first connect.
     """
     return {
         "kind": kind,
@@ -63,7 +63,7 @@ def _default_channel(kind, channel_id):
         "label": f"{'USB' if kind == 'usb' else 'MX'} {channel_id}",
         "mode": "auto",  # "auto" | "manual"
         "manual_on": False,
-        "rules": {state: "off" for state in PRINTER_STATES},  # "on"|"off"|"ignore"
+        "rules": {state: "ignore" for state in PRINTER_STATES},  # "on"|"off"|"ignore"
         "temp_rule": {
             "enabled": False,
             "sensor": "bed",  # "bed"|"tool"|"chamber"|"panda"
@@ -406,7 +406,7 @@ class PandaBranchPlusPlugin(
                 state: (
                     rules_in.get(state)
                     if rules_in.get(state) in ("on", "off", "ignore")
-                    else "off"
+                    else "ignore"
                 )
                 for state in PRINTER_STATES
             }

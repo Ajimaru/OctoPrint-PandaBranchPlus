@@ -29,7 +29,21 @@ class TestSettingsDefaults:
             assert channel["manual_on"] is False
             assert channel["failsafe"] == "off"
             assert set(channel["rules"]) == set(plugin_module.PRINTER_STATES)
-            assert all(v == "off" for v in channel["rules"].values())
+            # The rules apply as soon as the hub connects, "off" would cut the power
+            # of everything plugged into it.
+            assert all(v == "ignore" for v in channel["rules"].values())
+
+    def test_invalid_rules_leave_the_channel_alone(self):
+        fields = _plugin()._validated_config_fields(
+            {"rules": {"printing": "on", "paused": "off", "idle": "blink"}}
+        )
+        assert fields["rules"] == {
+            "idle": "ignore",
+            "prepare": "ignore",
+            "printing": "on",
+            "paused": "off",
+            "error": "ignore",
+        }
 
 
 class TestTemplateConfigs:
