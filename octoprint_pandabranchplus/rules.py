@@ -82,7 +82,7 @@ def resolve_target(
     if channel.get("mode") == "manual":
         return ("on" if channel.get("manual_on") else "off"), was_active
 
-    state_rule = (channel.get("rules") or {}).get(state, "off")
+    state_rule = (channel.get("rules") or {}).get(state, "ignore")
     state_target = None if state_rule == "ignore" else state_rule
 
     temp_active, temp_target = evaluate_temp_rule(

@@ -49,7 +49,8 @@ card also shows the state matrix, the fail-safe and the temperature rule.
 
 ### State matrix
 
-For each printer state choose **On**, **Off** or **Ignore** (leave the channel as it is):
+For each printer state choose **On**, **Off** or **Ignore** (leave the channel as it is). Every
+state starts with **Ignore**, so connecting the hub switches nothing until you set a rule:
 
 | Printer state (OctoPrint)                 | Column    |
 | ----------------------------------------- | --------- |

@@ -64,19 +64,19 @@ $(function () {
                 failsafe: ko.observable(ko.utils.unwrapObservable(c.failsafe) || "off"),
                 rules: {
                     idle: ko.observable(
-                        ko.utils.unwrapObservable(storedRules.idle) || "off"
+                        ko.utils.unwrapObservable(storedRules.idle) || "ignore"
                     ),
                     prepare: ko.observable(
-                        ko.utils.unwrapObservable(storedRules.prepare) || "off"
+                        ko.utils.unwrapObservable(storedRules.prepare) || "ignore"
                     ),
                     printing: ko.observable(
-                        ko.utils.unwrapObservable(storedRules.printing) || "off"
+                        ko.utils.unwrapObservable(storedRules.printing) || "ignore"
                     ),
                     paused: ko.observable(
-                        ko.utils.unwrapObservable(storedRules.paused) || "off"
+                        ko.utils.unwrapObservable(storedRules.paused) || "ignore"
                     ),
                     error: ko.observable(
-                        ko.utils.unwrapObservable(storedRules.error) || "off"
+                        ko.utils.unwrapObservable(storedRules.error) || "ignore"
                     )
                 },
                 tempRule: {

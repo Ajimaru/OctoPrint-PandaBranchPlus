@@ -44,9 +44,9 @@ class TestStateMatrix:
         target, _ = resolve_target(channel(), "paused", {}, False)
         assert target is None
 
-    def test_unknown_state_defaults_off(self):
+    def test_unknown_state_leaves_untouched(self):
         target, _ = resolve_target(channel(rules={}), "printing", {}, False)
-        assert target == "off"
+        assert target is None
 
 
 class TestManualMode:

@@ -62,7 +62,7 @@ Each channel card in the tab is saved as soon as you change it; there is no save
 | ----------------- | ------------------------------------------ | ----------------------------------------------------------------- |
 | Label             | text, up to 64 characters                  | Your name for the channel, e.g. "LED strip".                       |
 | Mode              | Auto, Manual                               | Manual: only the switch button changes the channel.               |
-| State matrix      | On, Off, Ignore per printer state          | What to do while idle, preparing, printing, paused or in error.   |
+| State matrix      | On, Off, Ignore per printer state          | What to do while idle, preparing, printing, paused or in error (default Ignore). |
 | Fail-safe         | Off, On, Hold                              | State set when OctoPrint shuts down (default Off).                |
 | Temperature rule  | sensor (bed, tool, chamber), threshold, action | Switch when the sensor reaches the threshold.                 |
 
@@ -88,11 +88,11 @@ channels:
     mode: auto         # auto | manual
     manual_on: false   # remembered manual state
     rules:             # per printer state: on | off | ignore
-      idle: off
-      prepare: off
-      printing: off
-      paused: off
-      error: off
+      idle: ignore
+      prepare: ignore
+      printing: ignore
+      paused: ignore
+      error: ignore
     temp_rule:
       enabled: false
       sensor: bed      # bed | tool | chamber

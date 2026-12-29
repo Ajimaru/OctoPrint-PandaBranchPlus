@@ -60,7 +60,7 @@ class _Clock:
 @pytest.fixture(name="engine")
 def fixture_engine(monkeypatch):
     channel = plugin_module._default_channel("mx24v", 3)
-    channel["rules"].update({"prepare": "on", "printing": "on"})
+    channel["rules"].update({"idle": "off", "prepare": "on", "printing": "on"})
     plugin = PandaBranchPlusPlugin()
     plugin._settings = _Settings([channel])
     plugin._logger = logging.getLogger("test.pandabranchplus")
@@ -108,3 +108,15 @@ def test_live_state_counts_again_after_the_confirm_window(engine):
     engine.clock.now = 100.0 + plugin_module.COMMAND_CONFIRM_WINDOW + 1
     engine.apply_channel_rules("temperatures")
     assert engine._ws.sent == [("mx24v", 3, 0), ("mx24v", 3, 0)]
+
+
+@pytest.mark.parametrize("state", plugin_module.PRINTER_STATES)
+def test_a_new_hub_keeps_its_channels(engine, state):
+    channels = plugin_module.PandaBranchPlusPlugin().get_settings_defaults()["channels"]
+    engine._settings = _Settings(channels)
+    engine._ws.state = {"usb": {1: 1, 2: 0}, "mx24v": {3: 1}}
+    engine.printer_state = state
+
+    engine.apply_channel_rules("initial sync")
+
+    assert engine._ws.sent == []
